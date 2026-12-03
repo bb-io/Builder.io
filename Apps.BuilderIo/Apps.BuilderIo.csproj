@@ -6,7 +6,7 @@
         <Nullable>enable</Nullable>
         <Product>Builder.io [Beta]</Product>
         <Description>Automate content localization and publishing with Builder.io.</Description>
-        <Version>1.1.4</Version>
+        <Version>1.1.6</Version>
         <PackageId>Apps.BuilderIo</PackageId>
         <AssemblyName>Apps.BuilderIo</AssemblyName>
     </PropertyGroup>
