@@ -28,8 +28,6 @@ public class BuilderIoClient : BlackBirdRestClient
     })
     {
         var values = credentials.ToDictionary(x => x.KeyName, x => x.Value);
-        if (values.ContainsKey("access_token"))
-            throw new PluginMisconfigurationException("This is a CMS action. Select a Space API keys connection; Projects OAuth is for Projects actions.");
         SpaceId = Credential(values, CredsNames.PublicKey);
         privateKey = Credential(values, CredsNames.PrivateKey);
         this.AddDefaultHeader("Authorization", $"Bearer {privateKey}");

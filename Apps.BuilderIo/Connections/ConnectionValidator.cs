@@ -13,16 +13,7 @@ public class ConnectionValidator(InvocationContext context) : BaseInvocable(cont
     {
         try
         {
-            var stored = credentials.ToList();
-            if (stored.Any(x => x.KeyName == "access_token"))
-            {
-                using var projects = new ProjectsClient(stored);
-                var identity = await projects.Call<Apps.BuilderIo.Models.Projects.ProjectsIdentityResponse>("Get authenticated user", new { });
-                if (string.IsNullOrWhiteSpace(identity.Organization?.Id))
-                    return new ConnectionValidationResponse { IsValid = false, Message = "Builder did not return an authorized organization. Reconnect or check Projects MCP compatibility." };
-                return new ConnectionValidationResponse { IsValid = true, Message = "Projects organization connection verified. CMS actions require a separate Space API keys connection." };
-            }
-            var client = new BuilderIoClient(stored);
+            var client = new BuilderIoClient(credentials);
             var space = await client.Graph<SpaceDto>("query { id }");
             return new ConnectionValidationResponse
             {

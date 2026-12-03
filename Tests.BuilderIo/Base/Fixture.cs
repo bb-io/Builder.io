@@ -1,5 +1,6 @@
 using Apps.BuilderIo.Api;
 using Apps.BuilderIo.Models.Dtos;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RestSharp;
@@ -25,6 +26,7 @@ public class Fixture : IAsyncDisposable
 
     public async Task Initialize()
     {
+        RequireMutationOptIn();
         ModelName = "blackbird-test-" + Guid.NewGuid().ToString("N");
         var body = new
         {
@@ -53,6 +55,13 @@ public class Fixture : IAsyncDisposable
                     ["slug"] = "https://example.com/source"
                 }
             }), DataFormat.Json));
+    }
+
+    private static void RequireMutationOptIn()
+    {
+        var config = new ConfigurationBuilder().SetBasePath(AppContext.BaseDirectory).AddJsonFile("appsettings.json", optional: true).Build();
+        if (!bool.TryParse(config["ContentTest:AllowMutations"], out var allowed) || !allowed)
+            Assert.Inconclusive("This test creates and deletes a model, content and webhooks in the connected Space. Set ContentTest:AllowMutations to true only for a disposable test Space.");
     }
 
     public async ValueTask DisposeAsync()

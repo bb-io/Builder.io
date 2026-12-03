@@ -6,7 +6,7 @@ Blackbird connects content systems and language technology through automated wor
 
 <!-- begin docs -->
 
-Connect Builder Content to translation, review and publishing workflows, and orchestrate Builder Code Projects with separate project, branch and agent actions. Localize individual fields or create separate entries for different markets, while retaining content structure and tags.
+Connect Builder Content to translation, review and publishing workflows. Localize individual fields or create separate entries for different markets, while retaining content structure and tags.
 
 ## Before setting up
 
@@ -18,31 +18,10 @@ Configure your locales and enable localization on relevant text fields and compo
 
 1. Navigate to Apps and search for **Builder.io**.
 2. Click **Add connection**.
-3. Choose **Space API keys**, name your connection and enter the **Public API key** and **Private API key** from the same Content Space.
+3. Name your connection and enter the **Public API key** and **Private API key** from the same Content Space.
 4. Click **Connect**.
 
-## Connecting Projects
-
-Choose **Projects (OAuth)** for the Projects action group. Register a public Builder OAuth client with the exact callback URI from your Blackbird administrator using `scripts/register-projects-oauth.py`, then enter its client ID and locally generated PKCE signing key in the connection. Sign in to Builder and select the intended organization. CMS API keys do not authorize Projects.
-
-The app requests project read, agent run, AI invocation and offline-access scopes. Agent actions require appropriate Builder permissions and credits. See [technical documentation](docs/technical-documentation.md) for setup, scope details and limits. Projects support is an integration candidate pending authenticated Builder/Blackbird acceptance testing.
-
 ## Actions
-
-### Projects
-
-- **Get Projects connection details** identifies the authorized organization and user.
-- **Search projects** and **Get project** find projects and their editor URLs.
-- **Search project branches** and **Get project branch** inspect branches and pull request/agent state.
-- **Get branch prompt history** returns prior user prompts; default 50, maximum 200.
-- **Create project with agent** starts a new project from a required prompt.
-- **Start project task** starts agent work on a new branch in the selected project.
-- **Continue branch task** continues work on an existing selected branch.
-- **Get project task** returns the run status. Submitted/working need later checks; completed/failed are terminal.
-
-Project and branch inputs have contextual searchable dropdowns and support manual/mapped values. Run ID is mapped from the submission output. Reuse an explicit idempotency key when retrying a submission; the app does not automatically retry agent requests. No target locale, commit, merge or deployment decision is inferred.
-
-For repository localization, use Blackbird's GitHub/GitLab apps to read locale files, translate/review them and open a PR/MR. These require their own authorized connections. Builder Projects actions complement that workflow; CMS Download/Upload actions do not transfer Project source files. No Projects completion webhook is included.
 
 ### Content
 
@@ -92,7 +71,7 @@ On content published → Download content (Whole-entry, explicit source language
 
 ## Limitations
 
-This is a release candidate with live API and Blackbird activation testing pending. Content suggestions are bounded to 500 matching entries, and content/tag scans to 10,000; an exceeded limit is reported explicitly. Upload files are limited to 20 MB. Serialize writes to the same target; the provider API does not offer an atomic conflict guarantee in this implementation.
+Content suggestions are bounded to 500 matching entries, and content/tag scans to 10,000; an exceeded limit is reported explicitly. Upload files are limited to 20 MB. Serialize writes to the same target; the provider API does not offer an atomic conflict guarantee in this implementation.
 
 ## Feedback
 

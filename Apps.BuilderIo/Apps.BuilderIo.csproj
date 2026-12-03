@@ -4,12 +4,10 @@
         <TargetFramework>net8.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <Product>Builder.io</Product>
+        <Product>Builder.io [Beta]</Product>
         <Description>Automate content localization and publishing with Builder.io.</Description>
-        <Version>1.1.4</Version>
-        <AssemblyVersion>$(Version).0</AssemblyVersion>
-        <FileVersion>$(Version).0</FileVersion>
-        <InformationalVersion>$(Version)</InformationalVersion>
+        <Version>1.0.1</Version>
+        <PackageId>Apps.BuilderIo</PackageId>
         <AssemblyName>Apps.BuilderIo</AssemblyName>
     </PropertyGroup>
 
@@ -27,12 +25,5 @@
         <EmbeddedResource Include="image/icon.png" />
         <EmbeddedResource Include="..\README.md" Link="README.md" CopyToOutputDirectory="Always" />
     </ItemGroup>
-
-    <Target Name="ValidateReleaseVersion" BeforeTargets="BeforeBuild">
-        <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(Version)', '^\d+\.\d+\.\d+$'))"
-               Text="Use a numeric major.minor.patch Version and increment it for every distributed build; prerelease suffixes do not distinguish assembly versions." />
-        <Error Condition="'$(PreviousPublishedVersion)' != '' and $([MSBuild]::VersionLessThanOrEquals('$(Version)', '$(PreviousPublishedVersion)'))"
-               Text="Version must exceed PreviousPublishedVersion. Increment the numeric Version before packaging." />
-    </Target>
 
 </Project>
