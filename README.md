@@ -23,9 +23,9 @@ Configure your locales and enable localization on relevant text fields and compo
 
 ## Connecting Projects
 
-Choose **Projects (OAuth)** for the Projects action group. Register a public Builder OAuth client with the exact callback URI from your Blackbird administrator using `scripts/register-projects-oauth.py`, then enter its client ID and locally generated PKCE signing key in the connection. Sign in to Builder and select the intended organization. CMS API keys do not authorize Projects.
+Choose **Projects (OAuth)** for the Projects action group. Register a public Builder OAuth client through dynamic client registration (`POST https://mcp.builder.io/oauth/register`) with the exact callback URI from your Blackbird administrator, then enter its client ID and a locally generated random PKCE signing key in the connection. Sign in to Builder and select the intended organization. CMS API keys do not authorize Projects.
 
-The app requests project read, agent run, AI invocation and offline-access scopes. Agent actions require appropriate Builder permissions and credits. See [technical documentation](docs/technical-documentation.md) for setup, scope details and limits. Projects support is an integration candidate pending authenticated Builder/Blackbird acceptance testing.
+The app requests project read, agent run, AI invocation and offline-access scopes. Agent actions require appropriate Builder permissions and credits. Projects support is an integration candidate pending authenticated Builder/Blackbird acceptance testing.
 
 ## Actions
 
@@ -92,7 +92,7 @@ On content published → Download content (Whole-entry, explicit source language
 
 ## Limitations
 
-This is a release candidate with live API and Blackbird activation testing pending. Content suggestions are bounded to 500 matching entries, and content/tag scans to 10,000; an exceeded limit is reported explicitly. Upload files are limited to 20 MB. Serialize writes to the same target; the provider API does not offer an atomic conflict guarantee in this implementation.
+Content suggestions are bounded to 500 matching entries, and content/tag scans to 10,000; an exceeded limit is reported explicitly. Upload files are limited to 20 MB. Serialize writes to the same target; the provider API does not offer an atomic conflict guarantee in this implementation.
 
 ## Feedback
 

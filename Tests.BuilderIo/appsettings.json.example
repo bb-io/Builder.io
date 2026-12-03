@@ -3,6 +3,9 @@
     "public_api_key": "",
     "private_api_key": ""
   },
+  "ContentTest": {
+    "AllowMutations": false
+  },
   "ProjectsConnectionDefinition": {
     "access_token": ""
   },
